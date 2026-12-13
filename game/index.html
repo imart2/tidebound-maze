@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound — Outrun the Flood</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">≋</div>
+      <div>
+        <h1>TIDEBOUND</h1>
+        <p>Outrun the flood. Light the lighthouse.</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Run status">
+      <div class="stat"><span>LEVEL</span><strong id="hud-level">1 · Low Tide</strong></div>
+      <div class="stat"><span>TIME</span><strong id="hud-time">0:00.0</strong></div>
+      <div class="stat"><span>MOVES</span><strong id="hud-moves">0</strong></div>
+      <div class="stat pearl"><span>PEARLS</span><strong id="hud-pearls">○ ○</strong></div>
+      <div class="stat"><span>SANDBAGS</span><strong id="hud-bags">▦▦▦</strong></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="maze-wrap">
+      <canvas id="maze" width="948" height="608" aria-label="Tidebound maze"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="overlay">
+        <div class="card">
+          <div class="card-kicker">THE SEA IS COMING THROUGH THE WALLS</div>
+          <h2 id="overlay-title">Tidebound</h2>
+          <p id="overlay-text">The tide floods the maze corridor by corridor, right behind you.
+            Gather every <b>tide pearl</b>, drop <b>sandbags</b> to dam the water,
+            and reach the <b>lighthouse</b> before the flood catches your lantern.</p>
+          <div class="keys" id="overlay-keys">
+            <span><kbd>W A S D</kbd> / <kbd>←↑↓→</kbd> move</span>
+            <span><kbd>Click</kbd> walk there</span>
+            <span><kbd>Shift</kbd> sprint</span>
+            <span><kbd>Space</kbd> sandbag</span>
+            <span><kbd>P</kbd> pause</span>
+          </div>
+          <button id="overlay-btn" type="button">▶ &nbsp;Start running</button>
+          <p class="card-foot" id="overlay-foot">5 harbours · the tide gets faster in every one</p>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="panel">
+        <div class="panel-head"><span>CHART — FILLS AS YOU GO</span><strong id="chart-pct">0%</strong></div>
+        <canvas id="minimap" width="230" height="150" aria-label="Explored map"></canvas>
+        <div class="legend">
+          <span><i class="dot you"></i>You</span>
+          <span><i class="dot exit"></i>Lighthouse</span>
+          <span><i class="dot pearl-dot"></i>Pearl</span>
+          <span><i class="dot flood-dot"></i>Flood</span>
+        </div>
+      </div>
+      <div class="panel tide-panel">
+        <div class="panel-head"><span>TIDE</span><strong id="tide-label">rising…</strong></div>
+        <div id="tide-track"><div id="tide-fill"></div><div id="tide-keeper">◆</div></div>
+        <p id="tide-note">Blue water is eating the corridors behind you. A dead end costs real ground.</p>
+      </div>
+      <div class="panel controls-panel">
+        <button id="btn-bag" type="button">▦ Drop sandbag <kbd>Space</kbd></button>
+        <div class="btn-row">
+          <button id="btn-pause" type="button">❚❚ Pause</button>
+          <button id="btn-restart" type="button">↻ Restart</button>
+          <button id="btn-sound" type="button">♪ Sound on</button>
+        </div>
+        <p class="hint">Click a corridor to walk the shortest dry route.
+          Sandbags dam the flood. The gold <b>compass needle</b> points
+          at the next pearl, then the lighthouse.</p>
+      </div>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
